@@ -1,0 +1,12 @@
+flowchart LR
+    A([Arrivée du patient]) --> B["Accueil administratif<br/>identité, CIN, couverture AMO,<br/>motif, mode d'arrivée"]
+    B --> C{{ATTENTE_TRI}}
+    C --> D["Infirmier(ère) d'accueil<br/>constantes + aide au tri<br/>niveau 1 à 5 (Manchester)<br/>+ filière de soins"]
+    D --> E{{"EN_ATTENTE<br/>file de priorité (tas binaire)"}}
+    E -- "réévaluation" --> D
+    E --> F["Médecin de la filière : « Appeler le suivant »<br/>rouge d'abord, puis sa filière, box libre"]
+    F --> G{{EN_SOINS}}
+    G --> H["Dossier médical<br/>antécédents, observations"]
+    H --> I["Sortie : diagnostic,<br/>CCMU, orientation"]
+    I --> J{{TERMINE}}
+    J --> K([Box libéré, statistiques, journal])

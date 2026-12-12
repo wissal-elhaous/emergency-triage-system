@@ -1,0 +1,629 @@
+/* ==========================================================================
+   URGENCES : feuille de style de l'interface web
+   Bandeau encre et rouge urgence, titres condensés en capitales, cartes
+   blanches sur fond gris clair. Les cinq couleurs de tri de Manchester
+   sont toujours accompagnées de leur numéro.
+   ========================================================================== */
+
+@font-face { font-family: "Inter"; src: url("/fonts/inter-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/inter-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/inter-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/inter-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("/fonts/barlow-condensed-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("/fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --fond: #eef0f4;
+  --surface: #fff;
+  --encre: #12161f;
+  --encre-douce: #5b6472;
+  --trait: #d9dde4;
+  --trait-fort: #8a93a3;
+  --rouge: #c8102e;
+  --rouge-pale: #fdeaec;
+  --vert-pale: #eaf5ec;
+  --voile: rgba(18, 22, 31, 0.5);
+
+  /* Échelle de Manchester */
+  --n1: #c8102e;
+  --n2: #e8590c;
+  --n3: #f2b705;
+  --n4: #2b7a3d;
+  --n5: #1f5fbf;
+  --retard: #c8102e;
+  --dans-delai: #2b7a3d;
+
+  --police: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --titre: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --rayon: 8px;
+  font-size: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--police);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--encre);
+  background: var(--fond);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; line-height: 1.1; }
+p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+:focus-visible { outline: 3px solid var(--rouge); outline-offset: 2px; border-radius: 4px; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.evitement {
+  position: absolute; left: 1rem; top: -3rem; z-index: 50;
+  background: var(--encre); color: #fff; padding: 0.5rem 0.9rem; border-radius: var(--rayon);
+}
+.evitement:focus { top: 1rem; }
+.chargement { padding: 3rem; color: var(--encre-douce); }
+
+/* Titres de cartes : condensés, en capitales */
+.volet h2, dialog h2, .formulaire-connexion h2, .entete-dossier h2, .section-dossier h3 {
+  font-family: var(--titre); font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;
+}
+
+/* --------------------------------------------------------------------------
+   Logo : croix blanche dans un carré rouge
+   -------------------------------------------------------------------------- */
+
+.marque {
+  display: inline-flex; align-items: center; gap: 0.7rem;
+  font-family: var(--titre); font-weight: 700; font-size: 2rem; letter-spacing: 0.03em; text-transform: uppercase;
+  line-height: 1;
+}
+.marque .croix {
+  width: 2.4rem; height: 2.4rem; flex: none; border-radius: 9px; background: var(--rouge);
+  display: grid; place-items: center;
+}
+.marque .croix::before {
+  content: ""; width: 1.35rem; height: 1.35rem; background: #fff;
+  clip-path: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%);
+}
+
+/* --------------------------------------------------------------------------
+   Contrôles
+   -------------------------------------------------------------------------- */
+
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 2.5rem; padding: 0.5rem 1rem;
+  border: 1.5px solid var(--encre); border-radius: var(--rayon);
+  background: var(--surface); color: var(--encre);
+  font-weight: 600; font-size: 0.93rem; cursor: pointer;
+}
+.bouton:hover { background: #f3f4f7; }
+.bouton:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.bouton.principal {
+  background: var(--rouge); border-color: var(--rouge); color: #fff;
+  text-transform: uppercase; font-weight: 700; letter-spacing: 0.02em;
+  min-height: 2.9rem; padding: 0.7rem 1.4rem;
+}
+.bouton.principal:hover { background: #a90d26; border-color: #a90d26; }
+
+.bouton.discret {
+  border-color: transparent; background: transparent; min-height: 2rem; padding: 0.3rem 0.6rem;
+  color: var(--encre-douce);
+}
+.bouton.discret:hover { background: rgba(18, 22, 31, 0.06); color: var(--encre); }
+
+.champ { display: grid; gap: 0.35rem; align-content: start; }
+.champ > span { font-size: 0.88rem; font-weight: 600; color: #3b4350; }
+.champ .aide { font-weight: 400; color: var(--encre-douce); font-size: 0.8rem; }
+.aide { color: var(--encre-douce); font-size: 0.88rem; }
+
+input[type="text"], input[type="password"], input[type="date"], input[type="number"], input[type="tel"],
+input[type="search"], select, textarea {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--trait-fort);
+  border-radius: var(--rayon);
+  background: #fff;
+  font-size: 1.05rem;
+}
+textarea { resize: vertical; min-height: 4.5rem; }
+input:disabled, select:disabled { background: #f3f4f7; color: var(--encre-douce); }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--rouge); border-width: 2px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offset: 0; border-color: var(--encre); }
+
+.message {
+  padding: 0.65rem 0.85rem; border-radius: var(--rayon);
+  background: var(--rouge-pale); color: var(--rouge); font-weight: 600; font-size: 0.92rem;
+}
+.message[hidden] { display: none; }
+
+.case { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.92rem; cursor: pointer; }
+.case input { width: 1.1rem; height: 1.1rem; accent-color: var(--rouge); }
+
+/* --------------------------------------------------------------------------
+   Pastille de niveau : la couleur ET le numéro
+   -------------------------------------------------------------------------- */
+
+.pastille {
+  display: inline-grid; place-items: center;
+  width: 2.7rem; height: 2.7rem; flex: none;
+  border-radius: 7px;
+  font-weight: 700; font-size: 1.2rem;
+  color: #fff;
+  background: var(--niveau, #fff);
+}
+.niveau-1 { --niveau: var(--n1); }
+.niveau-2 { --niveau: var(--n2); }
+.niveau-3 { --niveau: var(--n3); }
+.niveau-4 { --niveau: var(--n4); }
+.niveau-5 { --niveau: var(--n5); }
+.niveau-3 .pastille, .pastille.niveau-3 { color: var(--encre); }
+.pastille.inconnu { background: #fff; color: var(--encre); border: 2px dashed #555; }
+.pastille.petite { width: 1.7rem; height: 1.7rem; font-size: 0.9rem; border-radius: 5px; }
+
+/* --------------------------------------------------------------------------
+   Connexion
+   -------------------------------------------------------------------------- */
+
+.connexion { min-height: 100vh; display: grid; place-items: center; padding: 2rem 1rem; }
+.connexion > main { width: min(26rem, 100%); }
+.formulaire-connexion {
+  background: var(--surface); border: 1px solid var(--trait); border-radius: 12px;
+  padding: 2rem 1.8rem 1.6rem; display: grid; gap: 1rem;
+}
+.formulaire-connexion .marque { justify-self: center; font-size: 2.6rem; margin-bottom: 0.6rem; color: var(--encre); }
+.formulaire-connexion .marque .croix { width: 3rem; height: 3rem; border-radius: 11px; }
+.formulaire-connexion .marque .croix::before { width: 1.7rem; height: 1.7rem; }
+.formulaire-connexion .bouton { width: 100%; }
+.formulaire-connexion details { color: var(--encre-douce); font-size: 0.86rem; }
+.formulaire-connexion details summary { cursor: pointer; }
+.formulaire-connexion details p { margin-top: 0.5rem; }
+.formulaire-connexion .astuce { color: var(--encre-douce); font-size: 0.82rem; }
+
+/* --------------------------------------------------------------------------
+   Coque : bandeau
+   -------------------------------------------------------------------------- */
+
+.coque { min-height: 100vh; display: grid; grid-template-rows: auto auto 1fr; }
+
+.bandeau {
+  display: flex; align-items: center; gap: 1.1rem;
+  padding: 0.75rem 2.5rem;
+  background: var(--encre); color: #fff;
+  border-bottom: 5px solid var(--rouge);
+}
+.bandeau .poste {
+  border: 1px solid #aab1bf; border-radius: 999px; padding: 0.25rem 0.9rem; font-size: 0.88rem; color: #e6e9ef;
+}
+.bandeau .espace { flex: 1; }
+.bandeau .direct { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; }
+.bandeau .direct::before { content: ""; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #ff5a5a; }
+.bandeau .direct.coupe { color: #ffb4b4; }
+.bandeau .direct.coupe::before { background: transparent; border: 2px solid #ffb4b4; }
+.bandeau .horloge { font-family: var(--titre); font-weight: 700; font-size: 1.85rem; letter-spacing: 0.05em; line-height: 1; }
+.bandeau .qui { font-size: 0.95rem; }
+.bandeau .bouton {
+  background: transparent; color: #fff; border: 2px solid #fff; min-height: 2.6rem; font-weight: 600;
+}
+.bandeau .bouton:hover { background: rgba(255, 255, 255, 0.1); }
+.bandeau .bouton.lien-bandeau { border-color: transparent; color: #cfd4dd; font-weight: 500; }
+.bandeau .bouton.lien-bandeau:hover { color: #fff; }
+.bandeau :focus-visible { outline-color: #fff; }
+
+/* Bande d'alerte rouge sous le bandeau */
+.alerte {
+  background: var(--rouge); color: #fff; padding: 0.7rem 2.5rem;
+  font-weight: 700; text-transform: uppercase; font-size: 0.92rem; letter-spacing: 0.02em;
+}
+.alerte[hidden] { display: none; }
+
+main { padding: 1.7rem 2.5rem 2.5rem; }
+
+/* Cartes */
+.volets { display: grid; gap: 1.7rem; align-items: start; }
+.volet {
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  border-radius: 12px;
+  padding: 1.5rem 1.6rem 1.6rem;
+}
+.volet > header {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.volet h2 { font-size: 2rem; }
+.volet h2 .compte { margin-left: 0.4rem; }
+.volet .resume { color: var(--encre-douce); font-size: 0.9rem; }
+.volet .resume strong { color: var(--retard); }
+.colonne { display: grid; gap: 1.7rem; align-content: start; }
+
+.vide {
+  padding: 1.5rem 1rem; text-align: center; color: var(--encre-douce);
+  border: 1px dashed var(--trait-fort); border-radius: var(--rayon);
+}
+
+/* Lignes de liste communes */
+.ligne-patient {
+  display: flex; align-items: center; gap: 0.9rem;
+  padding: 0.85rem 0; border-top: 1px solid var(--trait);
+}
+.ligne-patient strong { display: block; font-size: 1.12rem; }
+.ligne-patient .sous { display: block; color: var(--encre-douce); font-size: 0.92rem; }
+
+/* Étiquette de statut grise, en capitales */
+.statut {
+  background: #e6e8ed; border-radius: 6px; padding: 0.3rem 0.65rem;
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase; white-space: nowrap; letter-spacing: 0.01em;
+}
+
+/* --------------------------------------------------------------------------
+   Formulaires
+   -------------------------------------------------------------------------- */
+
+.formulaire { display: grid; gap: 1rem; }
+.formulaire .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.15rem; }
+.formulaire .trois { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem 1.15rem; }
+.formulaire > .bouton.principal { width: 100%; }
+.formulaire fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.formulaire fieldset > legend {
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--encre-douce);
+  padding: 0 0 0.35rem; margin-bottom: 0.3rem; width: 100%; border-bottom: 1px solid var(--trait);
+}
+
+/* --------------------------------------------------------------------------
+   Accueil administratif
+   -------------------------------------------------------------------------- */
+
+.volets.admissions { grid-template-columns: minmax(28rem, 1.25fr) minmax(20rem, 1fr); }
+.recherche { display: grid; gap: 0.35rem; margin-bottom: 1.2rem; }
+.liste-resultats { list-style: none; margin: 0.3rem 0 0; padding: 0; display: grid; gap: 0.35rem; }
+.resultat {
+  width: 100%; text-align: left; cursor: pointer;
+  display: grid; gap: 0.1rem; padding: 0.6rem 0.8rem;
+  border: 1px solid var(--trait); border-radius: var(--rayon); background: #fff;
+}
+.resultat:hover { border-color: var(--rouge); }
+.resultat span { color: var(--encre-douce); font-size: 0.9rem; }
+.patient-connu {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 0.75rem 0.95rem; margin-bottom: 1.1rem;
+  border-radius: var(--rayon); background: var(--vert-pale); border-left: 4px solid var(--dans-delai);
+  font-size: 0.92rem;
+}
+.patient-connu[hidden] { display: none; }
+
+.arrivees { list-style: none; margin: 0; padding: 0; }
+.arrivees li { display: grid; grid-template-columns: 3.2rem 1fr auto; align-items: center; gap: 0.9rem;
+  padding: 0.85rem 0; border-top: 1px solid var(--trait); }
+.arrivees .heure { font-family: var(--titre); font-weight: 700; font-size: 1.25rem; color: var(--encre-douce); }
+.arrivees strong { display: block; font-size: 1.1rem; }
+.arrivees div > span { display: block; color: var(--encre-douce); font-size: 0.9rem; }
+.statut-en_soins { background: var(--encre); color: #fff; }
+.statut-termine { background: transparent; border: 1px dashed var(--trait-fort); color: var(--encre-douce); }
+
+/* --------------------------------------------------------------------------
+   IOA : patients à trier et formulaire de tri
+   -------------------------------------------------------------------------- */
+
+.volets.ioa { grid-template-columns: minmax(17rem, 22rem) 1fr; }
+.volet.attente-large { margin-top: 1.7rem; }
+
+.a-trier { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.a-trier button {
+  width: 100%; text-align: left; cursor: pointer; background: #fff;
+  display: grid; grid-template-columns: auto 1fr; gap: 0.8rem; align-items: center;
+  padding: 0.75rem 0.8rem; border: 2px solid transparent; border-top-color: var(--trait); border-radius: 0;
+}
+.a-trier li:first-child button { border-top-color: transparent; }
+.a-trier button:hover { background: #fafbfc; }
+.a-trier button[aria-pressed="true"] { border: 2px solid var(--rouge); border-radius: 10px; }
+.a-trier li:has(button[aria-pressed="true"]) + li button { border-top-color: transparent; }
+.a-trier strong { display: block; font-size: 1.08rem; }
+.a-trier .sous { display: block; color: var(--encre-douce); font-size: 0.88rem; }
+
+details.urgence-directe > summary { cursor: pointer; display: grid; gap: 0.2rem; list-style: none; }
+details.urgence-directe > summary::-webkit-details-marker { display: none; }
+details.urgence-directe .titre-details { font-family: var(--titre); font-weight: 700; font-size: 1.3rem; text-transform: uppercase; }
+details.urgence-directe .titre-details::before { content: "+ "; color: var(--rouge); }
+details.urgence-directe[open] .titre-details::before { content: "− "; }
+details.urgence-directe[open] > summary { margin-bottom: 1rem; }
+
+.panneau-tri { display: grid; gap: 1.1rem; }
+.panneau-tri .motif-tri { color: var(--encre-douce); margin-top: -0.4rem; }
+.groupe-constantes { border: 0; padding: 0; margin: 0; }
+.groupe-constantes legend { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.4rem; padding: 0; }
+.constantes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem 1.15rem; }
+
+.suggestion {
+  padding: 0.85rem 1rem; border-radius: 10px;
+  background: var(--rouge-pale); border: 2px solid var(--rouge);
+}
+.suggestion strong { display: block; font-size: 1.02rem; }
+.suggestion .raisons { font-size: 0.88rem; color: #3b4350; margin-top: 0.15rem; }
+.suggestion.calme { background: #f3f4f7; border-color: var(--trait); }
+.suggestion.erreur { color: var(--rouge); }
+.suggestion[hidden] { display: none; }
+
+.choix { border: 0; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+.choix legend { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.4rem; padding: 0; }
+.choix label {
+  display: grid; grid-template-columns: auto auto 1fr auto auto; align-items: center; gap: 0.85rem;
+  padding: 0.7rem 1rem; border: 2px solid var(--trait); border-radius: 10px; cursor: pointer; background: #fff;
+}
+.choix label:has(input:checked) { border-color: var(--rouge); background: var(--rouge-pale); }
+.choix input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--rouge); }
+.choix .pastille { width: 2rem; height: 2rem; font-size: 1rem; border-radius: 6px; }
+.choix .libelle-choix { font-weight: 700; }
+.choix small, .choix .delai-choix { color: var(--encre-douce); font-size: 0.85rem; }
+.choix .code { font-weight: 800; width: 1.8rem; text-align: center; font-family: var(--titre); font-size: 1.3rem; }
+.choix.ligne { grid-template-columns: repeat(2, 1fr); }
+.choix.ccmu label, .choix.ligne label { grid-template-columns: auto auto 1fr; }
+.etiquette-suggere {
+  background: var(--encre); color: #fff; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+  padding: 0.25rem 0.5rem; border-radius: 6px; letter-spacing: 0.03em;
+}
+.etiquette-suggere[hidden] { display: none; }
+.avertissement { color: var(--rouge); font-weight: 600; font-size: 0.9rem; }
+.avertissement[hidden] { display: none; }
+
+.rappel-dossier { display: grid; gap: 0.35rem; }
+.rappel-dossier p { font-size: 0.92rem; }
+.allergie {
+  padding: 0.5rem 0.75rem; border-radius: var(--rayon);
+  background: var(--rouge-pale); color: var(--rouge); border: 1px solid #f2b6c0;
+}
+.allergie.grande { font-size: 1rem; }
+
+/* --------------------------------------------------------------------------
+   Salle d'attente
+   -------------------------------------------------------------------------- */
+
+.file { list-style: none; margin: 0; padding: 0; }
+.file > li {
+  display: grid; grid-template-columns: 1.4rem auto minmax(8rem, 1fr) auto auto;
+  align-items: center; gap: 0.9rem;
+  padding: 0.8rem 0; border-top: 1px solid var(--trait);
+}
+.file > li:first-child { border-top: 0; }
+.file .rang { color: var(--encre-douce); font-size: 0.85rem; text-align: right; }
+.file .identite { min-width: 0; }
+.file .identite strong { display: block; font-size: 1.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.file .identite span { display: block; color: var(--encre-douce); font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.file .temps { text-align: right; line-height: 1.25; }
+.file .temps strong { display: block; font-size: 1.1rem; }
+.file .temps span { font-size: 0.85rem; font-weight: 700; color: var(--dans-delai); }
+.file .en-retard .temps span { color: var(--retard); }
+.file .actions { display: flex; gap: 0.25rem; justify-content: flex-end; }
+.jauge { display: none; }
+
+/* --------------------------------------------------------------------------
+   Médecin
+   -------------------------------------------------------------------------- */
+
+.prochain {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 1.5rem; align-items: center;
+  padding: 1.5rem 1.8rem; margin-bottom: 1.7rem;
+  background: var(--encre); color: #fff; border-radius: 12px;
+}
+.prochain .pastille { width: 4.2rem; height: 4.2rem; font-size: 2.1rem; border-radius: 10px; }
+.prochain .pastille.vide-pastille { background: #2a303c; color: #8a93a3; }
+.prochain .titre { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #cfd4dd; }
+.prochain .nom { font-family: var(--titre); font-weight: 700; text-transform: uppercase; font-size: 3rem; line-height: 1; margin: 0.2rem 0; letter-spacing: 0.01em; }
+.prochain .details { color: #ffb0bb; font-weight: 600; }
+.prochain.vide-file .details { color: #cfd4dd; font-weight: 400; }
+.prochain .appel { display: grid; gap: 0.45rem; justify-items: end; }
+.prochain .appel .bouton.principal { min-height: 3.5rem; padding: 0.8rem 2rem; font-size: 1.15rem; }
+.prochain .appel .bouton.discret { color: #cfd4dd; }
+.prochain .appel .bouton.discret:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.prochain .appel small { color: #cfd4dd; font-size: 0.85rem; }
+
+.volets.medecin { grid-template-columns: 1.4fr 1fr; }
+
+.soins { list-style: none; margin: 0; padding: 0; }
+.soins li { display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; align-items: start; padding: 0.95rem 0; border-top: 1px solid var(--trait); }
+.soins li:first-child { border-top: 0; }
+.soins strong { display: block; font-size: 1.1rem; }
+.soins li > div > span { display: block; color: var(--encre-douce); font-size: 0.9rem; }
+.boutons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
+
+.boxes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; }
+.box {
+  padding: 0.7rem 0.85rem; border-radius: 10px; min-height: 3.6rem;
+  border: 2px solid var(--rouge); background: var(--rouge-pale);
+}
+.box strong { display: block; font-weight: 700; }
+.box span { display: block; font-size: 0.82rem; color: var(--rouge); font-weight: 600; }
+.box.libre { border-color: var(--dans-delai); background: var(--vert-pale); }
+.box.libre span { color: var(--dans-delai); }
+
+/* --------------------------------------------------------------------------
+   Administration
+   -------------------------------------------------------------------------- */
+
+.onglets { display: flex; gap: 1.8rem; margin-bottom: 1.6rem; }
+.onglets button {
+  border: 0; background: transparent; cursor: pointer;
+  padding: 0.4rem 0; font-weight: 600; color: var(--encre-douce); font-size: 1rem;
+  border-bottom: 3px solid transparent;
+}
+.onglets button[aria-selected="true"] { color: var(--encre); border-bottom-color: var(--rouge); }
+
+.grille-admin { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.7rem; align-items: start; }
+.comptes-grille { grid-template-columns: 1.6fr 1fr; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.7rem 0.55rem; border-top: 1px solid var(--trait); vertical-align: middle; }
+thead th { border-top: 0; }
+th { font-size: 0.78rem; color: var(--encre-douce); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+td.nombre, th.nombre { text-align: right; }
+.niveau-cellule { display: flex; align-items: center; gap: 0.6rem; }
+.niveau-cellule .pastille { width: 1.9rem; height: 1.9rem; font-size: 1rem; border-radius: 5px; }
+
+.taux { display: grid; grid-template-columns: 1fr 3.9rem; align-items: center; gap: 0.6rem; }
+.taux .barre { height: 0.55rem; background: #e6e8ed; border-radius: 3px; overflow: hidden; }
+.taux .barre span { display: block; height: 100%; width: calc(var(--taux, 0) * 100%); background: var(--rouge); }
+.taux b { font-weight: 700; text-align: right; }
+
+.outils { display: flex; gap: 0.7rem; align-items: end; flex-wrap: wrap; margin-bottom: 1.1rem; }
+.outils .champ { width: auto; }
+
+.roles { display: grid; gap: 0.5rem; border: 0; padding: 0; margin: 0; }
+.roles legend { font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; padding: 0; }
+.roles label {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.7rem 1rem; border: 2px solid var(--trait); border-radius: 10px; cursor: pointer; font-weight: 600;
+}
+.roles input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--rouge); }
+.roles label:has(input:checked) { border-color: var(--rouge); background: var(--rouge-pale); }
+
+table.comptes td { font-size: 0.92rem; }
+table.comptes tr.inactif td { color: var(--encre-douce); }
+table.comptes tr.inactif strong { text-decoration: line-through; text-decoration-thickness: 1px; }
+.actions-compte { display: flex; flex-direction: column; gap: 0.35rem; align-items: stretch; }
+.actions-compte .bouton { min-height: 2.1rem; padding: 0.3rem 0.7rem; font-size: 0.85rem; }
+.etat { font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.55rem; border-radius: 6px; white-space: nowrap; text-transform: uppercase; }
+.etat.actif { background: var(--vert-pale); color: var(--dans-delai); }
+.etat.desactive { background: var(--rouge-pale); color: var(--rouge); }
+
+.journal td:first-child { white-space: nowrap; color: var(--encre-douce); }
+.journal td.action { font-weight: 600; white-space: nowrap; }
+
+/* --------------------------------------------------------------------------
+   Dialogues, dossier, annonces
+   -------------------------------------------------------------------------- */
+
+dialog {
+  border: 0; border-radius: 14px; padding: 0;
+  width: min(34rem, 100vw - 2rem);
+  color: var(--encre); background: var(--surface);
+  box-shadow: 0 24px 60px rgba(18, 22, 31, 0.35);
+}
+dialog::backdrop { background: var(--voile); }
+dialog form { display: grid; gap: 1rem; padding: 1.5rem 1.6rem 1.4rem; }
+dialog h2 { font-size: 1.9rem; }
+dialog .sous-titre { color: var(--encre-douce); margin-top: -0.5rem; }
+dialog .pied { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 0.4rem; }
+dialog .pied .bouton.principal { min-height: 2.6rem; }
+dialog.large { width: min(48rem, 100vw - 2rem); }
+dialog.dossier { width: min(72rem, 100vw - 2rem); max-height: calc(100vh - 2rem); }
+
+.contenu-dossier { padding: 1.5rem 1.7rem 1.7rem; display: grid; gap: 1.1rem; }
+.entete-dossier { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+  padding-bottom: 1rem; border-bottom: 3px solid var(--rouge); }
+.entete-dossier h2 { font-size: 2.4rem; }
+.identite-dossier { color: var(--encre-douce); }
+.colonnes-dossier { display: grid; grid-template-columns: minmax(16rem, 21rem) 1fr; gap: 1.7rem; align-items: start; }
+.section-dossier { display: grid; gap: 0.6rem; align-content: start; }
+.section-dossier + .section-dossier { margin-top: 1.4rem; }
+.section-dossier h3 { font-size: 1.5rem; }
+.section-dossier h4 { font-size: 1rem; font-weight: 700; margin: 0.6rem 0 0; }
+.fiche { margin: 0; display: grid; gap: 0.15rem 0; }
+.fiche dt { font-size: 0.82rem; color: var(--encre-douce); font-weight: 600; margin-top: 0.55rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.fiche dd { margin: 0; white-space: pre-line; }
+.defilement { overflow-x: auto; }
+table.evaluations th, table.evaluations td { padding: 0.45rem 0.45rem; white-space: nowrap; font-size: 0.9rem; }
+table.evaluations tr.commentaire td { color: var(--encre-douce); font-style: italic; white-space: normal; padding-top: 0; border-top: 0; }
+td.anormal { color: var(--rouge); font-weight: 700; }
+.observations { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.observations li { padding: 0.65rem 0.85rem; border-left: 3px solid var(--rouge); background: #f6f7f9; border-radius: 0 8px 8px 0; }
+.observations li.aide { border: 0; background: transparent; padding: 0; }
+.observations .meta { font-size: 0.8rem; color: var(--encre-douce); margin-bottom: 0.2rem; }
+.observations p:not(.meta) { white-space: pre-line; }
+
+.annonces { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 40; display: grid; gap: 0.5rem; width: min(24rem, 100vw - 2.5rem); }
+.annonce {
+  padding: 0.8rem 1rem; border-radius: 10px; background: var(--encre); color: #fff;
+  box-shadow: 0 8px 24px rgba(18, 22, 31, 0.25); border-left: 0.45rem solid var(--niveau, var(--dans-delai));
+  animation: arrivee 160ms ease-out;
+}
+.annonce.erreur { background: #fff; color: var(--rouge); border: 2px solid var(--rouge); border-left-width: 0.45rem; }
+@keyframes arrivee { from { transform: translateY(0.5rem); opacity: 0; } }
+
+/* --------------------------------------------------------------------------
+   Petits écrans
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .volets.admissions, .volets.medecin, .volets.ioa, .grille-admin, .comptes-grille, .colonnes-dossier { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  :root { font-size: 13.5px; }
+  main { padding: 1rem 0.9rem 2rem; }
+  .alerte { padding: 0.6rem 0.9rem; }
+  .bandeau { flex-wrap: wrap; gap: 0.6rem 0.9rem; padding: 0.6rem 0.9rem; }
+  .bandeau .marque { font-size: 1.5rem; }
+  .bandeau .marque .croix { width: 2rem; height: 2rem; }
+  .bandeau .poste, .bandeau .lien-bandeau { display: none; }
+  .bandeau .horloge { font-size: 1.4rem; }
+  .volet { padding: 1.1rem; }
+  .volet h2 { font-size: 1.6rem; }
+  .prochain { grid-template-columns: auto 1fr; padding: 1.2rem; }
+  .prochain .nom { font-size: 2.1rem; }
+  .prochain .appel { grid-column: 1 / -1; justify-items: stretch; }
+  .formulaire .deux, .formulaire .trois { grid-template-columns: 1fr; }
+  .constantes { grid-template-columns: 1fr 1fr; }
+  .file > li { grid-template-columns: auto 1fr auto; }
+  .file .rang { display: none; }
+  .file .actions { grid-column: 1 / -1; justify-content: flex-start; }
+  .boxes { grid-template-columns: repeat(2, 1fr); }
+  .choix.ligne { grid-template-columns: 1fr; }
+  .contenu-dossier { padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Boutons de la liste des comptes : encadrés, comme des actions secondaires */
+.actions-compte .bouton.discret { border: 1.5px solid var(--encre); background: #fff; color: var(--encre); }
+.actions-compte .bouton.discret:hover { background: #f3f4f7; }
+
+/* --------------------------------------------------------------------------
+   Filières de soins
+   -------------------------------------------------------------------------- */
+
+[hidden] { display: none !important; }
+
+.filiere {
+  display: inline-block; margin-left: 0.5rem; vertical-align: middle;
+  padding: 0.12rem 0.45rem; border-radius: 5px; border: 1px solid var(--trait-fort);
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: #3b4350;
+}
+.file > li.autre-filiere .identite, .file > li.autre-filiere .temps { opacity: 0.55; }
+
+.bascule { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: -0.3rem 0 0.8rem; }
+.bascule button {
+  border: 1.5px solid var(--trait-fort); background: #fff; border-radius: 999px;
+  padding: 0.35rem 0.85rem; font-weight: 600; font-size: 0.88rem; cursor: pointer;
+}
+.bascule button[aria-pressed="true"] { background: var(--encre); border-color: var(--encre); color: #fff; }
+.bascule .aide { margin-left: 0.3rem; }
+
+.prochain .renfort {
+  margin-top: 0.4rem; display: inline-block; padding: 0.2rem 0.6rem; border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 0.88rem; font-weight: 600;
+}
+
+.sous-role { display: block; color: var(--encre-douce); font-size: 0.82rem; }
+
+.choix.filieres { grid-template-columns: repeat(4, 1fr); }
+.choix.filieres legend { grid-column: 1 / -1; }
+.choix.filieres label { grid-template-columns: auto 1fr; padding: 0.6rem 0.8rem; font-weight: 600; }
+@media (max-width: 760px) { .choix.filieres { grid-template-columns: 1fr 1fr; } }
+
+.roles.filieres-medecin label { padding: 0.55rem 0.9rem; }
+.roles input[type="checkbox"] { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--rouge); }
+.file .identite .filiere { display: inline-block; white-space: nowrap; }
+
+/* Boxes réservés à une filière */
+.box .box-filiere { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--encre-douce); }
+.reservation-boxes { margin-top: 1rem; border-top: 1px solid var(--trait); padding-top: 0.8rem; }
+.reservation-boxes summary { cursor: pointer; font-weight: 600; }
+.reservation-boxes .aide { margin: 0.5rem 0; }
+.liste-reservations { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem 1rem; }
+.liste-reservations li { display: grid; grid-template-columns: 4.5rem 1fr; align-items: center; gap: 0.5rem; }
+.liste-reservations select { min-height: 2.4rem; padding: 0.35rem 0.6rem; font-size: 0.95rem; }
+.lien-affichage { margin-top: 0.9rem; } .lien-affichage a { color: var(--rouge); font-weight: 600; }

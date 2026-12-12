@@ -1,0 +1,105 @@
+erDiagram
+    utilisateur ||--o{ passage : "enregistre / trie / soigne"
+    utilisateur ||--o{ evaluation_tri : "évalue"
+    utilisateur ||--o{ observation : "rédige"
+    utilisateur |o--o{ journal : "auteur"
+    patient ||--o{ passage : "vient aux urgences"
+    passage ||--o{ evaluation_tri : "historique du tri"
+    passage ||--o{ observation : "dossier médical"
+    box |o--o| passage : "accueille"
+    filiere ||--o{ passage : "oriente"
+    filiere |o--o{ box : "reserve"
+    filiere ||--o{ medecin_filiere : "regroupe"
+    utilisateur ||--o{ medecin_filiere : "travaille dans"
+    utilisateur {
+        INTEGER id PK
+        TEXT login UK
+        TEXT hash_mdp
+        TEXT sel
+        TEXT role "AGENT_ACCUEIL, INFIRMIER, MEDECIN, ADMIN"
+        TEXT nom
+        TEXT prenom
+        INTEGER actif
+    }
+    patient {
+        INTEGER id PK
+        TEXT nom
+        TEXT prenom
+        TEXT date_naissance
+        TEXT sexe
+        TEXT cin UK
+        TEXT telephone
+        TEXT adresse
+        TEXT couverture
+        TEXT numero_couverture
+        TEXT groupe_sanguin
+        TEXT allergies
+        TEXT antecedents
+        TEXT traitements
+    }
+    passage {
+        INTEGER id PK
+        INTEGER patient_id FK
+        TEXT motif
+        TEXT mode_arrivee
+        TEXT date_arrivee
+        TEXT statut
+        INTEGER niveau_tri
+        TEXT echeance
+        INTEGER enregistre_par FK
+        INTEGER infirmier_id FK
+        INTEGER medecin_id FK
+        TEXT date_prise_en_charge
+        TEXT ccmu
+        TEXT orientation
+        TEXT diagnostic
+        TEXT date_sortie
+        TEXT filiere FK
+    }
+    filiere {
+        TEXT code PK
+        TEXT libelle
+        INTEGER ordre
+    }
+    medecin_filiere {
+        INTEGER utilisateur_id PK
+        TEXT filiere PK
+    }
+    evaluation_tri {
+        INTEGER id PK
+        INTEGER passage_id FK
+        INTEGER infirmier_id FK
+        INTEGER niveau_tri
+        TEXT date_eval
+        TEXT commentaire
+        INTEGER ta_systolique
+        INTEGER ta_diastolique
+        INTEGER frequence_cardiaque
+        INTEGER frequence_respiratoire
+        INTEGER saturation
+        REAL temperature
+        INTEGER douleur
+        INTEGER glasgow
+        REAL glycemie
+    }
+    observation {
+        INTEGER id PK
+        INTEGER passage_id FK
+        INTEGER medecin_id FK
+        TEXT date_obs
+        TEXT texte
+    }
+    box {
+        INTEGER id PK
+        TEXT nom UK
+        INTEGER libre
+        INTEGER passage_id FK
+        TEXT filiere FK
+    }
+    journal {
+        INTEGER id PK
+        TEXT date_action
+        INTEGER utilisateur_id FK
+        TEXT action
+        TEXT details
+    }

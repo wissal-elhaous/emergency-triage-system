@@ -1,0 +1,121 @@
+classDiagram
+direction TB
+class BaseDeDonnees {
+  -String url
+  +ouvrirConnexion() Connection
+  +transaction(Travail~T~ travail) T
+  +lire(Travail~T~ travail) T
+  +initialiserSchema() void
+  -verifierVersion() void
+}
+class Travail~T~ {
+  <<interface>>
+  +executer(Connection c) T
+}
+BaseDeDonnees ..> Travail~T~
+
+class Dao~T~ {
+  <<interface>>
+  +trouverParId(Connection c, long id) Optional~T~
+  +trouverTous(Connection c) List~T~
+  +inserer(Connection c, T entite) long
+  +mettreAJour(Connection c, T entite) void
+}
+class PatientDao {
+  +rechercher(Connection c, String texte) List~Patient~
+  +mettreAJourAdministratif(Connection c, Patient p) void
+  +mettreAJourMedical(Connection c, Patient p) void
+}
+class ObservationDao {
+  +parPassage(Connection c, long passageId) List~Observation~
+}
+class PassageDao {
+  +trouverParStatut(Connection c, StatutPassage s) List~Passage~
+}
+class UtilisateurDao {
+  +trouverParLogin(Connection c, String login) Optional~Utilisateur~
+}
+class BoxDao {
+  +premierLibre(Connection c) Optional~Box~
+  +affecterSiLibre(Connection c, long boxId, long passageId) boolean
+  +liberer(Connection c, long boxId) void
+}
+class EvaluationTriDao {
+  +historique(Connection c, long passageId) List~EvaluationTri~
+}
+class JournalDao {
+  +ecrire(Connection c, EntreeJournal e) void
+  +derniereConnexion(Connection c, long utilisateurId) LocalDateTime
+}
+Dao~T~ <|.. PatientDao : T = Patient
+Dao~T~ <|.. PassageDao : T = Passage
+Dao~T~ <|.. UtilisateurDao : T = Utilisateur
+Dao~T~ <|.. BoxDao : T = Box
+Dao~T~ <|.. EvaluationTriDao : T = EvaluationTri
+Dao~T~ <|.. JournalDao : T = EntreeJournal
+Dao~T~ <|.. ObservationDao : T = Observation
+
+class ServeurUrgences {
+  -ServerSocket serveur
+  -ExecutorService pool
+  -ServiceTriage triage
+  -ServiceAffectation affectation
+  -ServiceAuthentification auth
+  +demarrer(int port) void
+  +arreter() void
+}
+class GestionnaireClient {
+  -Socket socket
+  -ProcesseurCommandes processeur
+  -PrintWriter sortie
+  +run() void
+  +surEvenement(Evenement e) void
+}
+class ProcesseurCommandes {
+  -Services services
+  -Utilisateur utilisateur
+  +traiter(Requete r) Reponse
+  +fermer() void
+}
+class Services {
+  <<record>>
+  ServiceTriage triage
+  ServiceAffectation affectation
+  ServiceAuthentification authentification
+  ServiceStatistiques statistiques
+  ServiceJournal journal
+  DiffuseurEvenements diffuseur
+  ServiceDossier dossier
+}
+class ServeurWeb {
+  -HttpServer http
+  -Map~String, SessionWeb~ sessions
+  +demarrer() void
+  +arreter() void
+}
+class SessionWeb {
+  -ProcesseurCommandes processeur
+  -long derniereActivite
+}
+class Reponse {
+  <<record>>
+}
+ProcesseurCommandes --> Services
+ProcesseurCommandes ..> Reponse
+GestionnaireClient *-- ProcesseurCommandes : protocole TCP
+ServeurWeb "1" *-- "0..*" SessionWeb
+SessionWeb *-- ProcesseurCommandes : API JSON + SSE
+class Runnable {
+  <<interface>>
+}
+class ObservateurUrgences {
+  <<interface>>
+}
+class Protocole {
+  +decoder(String ligne)$ Requete
+  +encoder(Reponse r)$ String
+}
+ServeurUrgences "1" *-- "0..*" GestionnaireClient : un thread par client
+Runnable <|.. GestionnaireClient
+ObservateurUrgences <|.. GestionnaireClient
+GestionnaireClient ..> Protocole

@@ -1,0 +1,207 @@
+classDiagram
+direction TB
+class Role {
+  <<enumeration>>
+  AGENT_ACCUEIL
+  INFIRMIER
+  MEDECIN
+  ADMIN
+}
+class Utilisateur {
+  <<abstract>>
+  -long id
+  -String login
+  -String hashMdp
+  -String sel
+  -String nom
+  -String prenom
+  -boolean actif
+  +getRole()* Role
+  +changerMotDePasse(String hash) void
+  +setActif(boolean actif) void
+}
+class Soignant {
+  <<interface>>
+}
+class PeutEnregistrerArrivee {
+  <<interface>>
+}
+class AgentAccueil
+class Infirmier
+class Medecin
+class Administrateur
+Utilisateur <|-- AgentAccueil
+Utilisateur <|-- Infirmier
+Utilisateur <|-- Medecin
+Utilisateur <|-- Administrateur
+PeutEnregistrerArrivee <|.. AgentAccueil
+PeutEnregistrerArrivee <|.. Infirmier
+Soignant <|.. Infirmier
+Soignant <|.. Medecin
+Utilisateur ..> Role
+
+class NiveauTri {
+  <<enumeration>>
+  ROUGE
+  ORANGE
+  JAUNE
+  VERT
+  BLEU
+  -int niveau
+  -String couleur
+  -Duration delaiMax
+  +echeance(LocalDateTime arrivee) LocalDateTime
+  +depuisNiveau(int n)$ NiveauTri
+}
+class StatutPassage {
+  <<enumeration>>
+  ATTENTE_TRI
+  EN_ATTENTE
+  EN_SOINS
+  TERMINE
+}
+class Ccmu {
+  <<enumeration>>
+  UN
+  DEUX
+  TROIS
+  QUATRE
+  CINQ
+  P
+  D
+}
+class Orientation {
+  <<enumeration>>
+  DOMICILE
+  HOSPITALISATION
+  TRANSFERT
+  SORTIE_CONTRE_AVIS
+}
+class Patient {
+  -long id
+  -String nom
+  -String prenom
+  -LocalDate dateNaissance
+  -String sexe
+  -String telephone
+  -String cin
+  -String adresse
+  -String contactNom
+  -String contactTelephone
+  -Couverture couverture
+  -String numeroCouverture
+  -String groupeSanguin
+  -String allergies
+  -String antecedents
+  -String traitements
+  +renseignerAdministratif(...) void
+  +renseignerMedical(...) void
+}
+class Couverture {
+  <<enumeration>>
+  AMO_CNSS
+  AMO_TNS
+  AMO_CNOPS
+  AMO_TADAMON
+  AMO_ACHAMIL
+  ASSURANCE_PRIVEE
+  AUCUNE
+}
+class Filiere {
+  <<enumeration>>
+  MEDECINE
+  TRAUMATOLOGIE
+  PEDIATRIE
+  CIRCUIT_COURT
+}
+class ModeArrivee {
+  <<enumeration>>
+  MOYENS_PERSONNELS
+  AMBULANCE
+  SAMU
+  PROTECTION_CIVILE
+  FORCES_ORDRE
+}
+class Passage {
+  -long id
+  -Patient patient
+  -String motif
+  -LocalDateTime dateArrivee
+  -StatutPassage statut
+  -NiveauTri niveauTri
+  -LocalDateTime echeance
+  -Long infirmierId
+  -Long medecinId
+  -LocalDateTime datePriseEnCharge
+  -Ccmu ccmu
+  -Orientation orientation
+  -String diagnostic
+  -LocalDateTime dateSortie
+  -ModeArrivee modeArrivee
+  -Long enregistrePar
+  -Filiere filiere
+  +trier(NiveauTri niveau, Infirmier ioa) void
+  +orienter(Filiere f) void
+  +prendreEnCharge(Medecin m, LocalDateTime t) void
+  +cloturer(Ccmu c, Orientation o, String diagnostic, LocalDateTime t) void
+  +estEnRetard(LocalDateTime maintenant) boolean
+}
+class Box {
+  -long id
+  -String nom
+  -boolean libre
+  -Long passageId
+  -Filiere filiere
+}
+class EvaluationTri {
+  <<record>>
+  long id
+  long passageId
+  long infirmierId
+  NiveauTri niveau
+  LocalDateTime date
+  String commentaire
+  Constantes constantes
+}
+class Constantes {
+  <<record>>
+  Integer taSystolique
+  Integer taDiastolique
+  Integer frequenceCardiaque
+  Integer frequenceRespiratoire
+  Integer saturation
+  Double temperature
+  Integer douleur
+  Integer glasgow
+  Double glycemie
+}
+class Observation {
+  <<record>>
+  long id
+  long passageId
+  long medecinId
+  LocalDateTime date
+  String texte
+}
+class EntreeJournal {
+  <<record>>
+  long id
+  LocalDateTime date
+  Long utilisateurId
+  String action
+  String details
+}
+Patient "1" -- "0..*" Passage : vient aux urgences
+Passage "1" -- "1..*" EvaluationTri : historique du tri
+Box "0..1" -- "0..1" Passage : accueille
+Passage --> NiveauTri
+Passage --> StatutPassage
+Passage --> Ccmu
+Passage --> Orientation
+Passage --> ModeArrivee
+Passage --> Filiere
+Medecin "0..*" -- "0..*" Filiere : rattaché à
+Patient --> Couverture
+EvaluationTri *-- Constantes
+Passage "1" -- "0..*" Observation : dossier médical
+EntreeJournal ..> Utilisateur : auteur

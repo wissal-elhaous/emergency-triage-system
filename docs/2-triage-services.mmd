@@ -1,0 +1,141 @@
+classDiagram
+direction TB
+class Comparator~Passage~ {
+  <<interface>>
+  +compare(Passage a, Passage b) int
+}
+class ComparateurUrgence {
+  +compare(Passage a, Passage b) int
+}
+Comparator~Passage~ <|.. ComparateurUrgence
+
+class FileTriage {
+  -List~Passage~ tas
+  -Map~Long, Integer~ positions
+  -Comparator~Passage~ comparateur
+  +ajouter(Passage p) void
+  +consulter() Passage
+  +extraire() Passage
+  +mettreAJour(Passage p) void
+  +retirer(long passageId) Passage
+  +contient(long passageId) boolean
+  +taille() int
+  +instantane() List~Passage~
+  +premierParmi(Predicate~Passage~ condition) Passage
+  -monter(int i) void
+  -descendre(int i) void
+  -echanger(int i, int j) void
+}
+FileTriage --> ComparateurUrgence
+
+class ObservateurUrgences {
+  <<interface>>
+  +surEvenement(Evenement e) void
+}
+class DiffuseurEvenements {
+  -List~ObservateurUrgences~ observateurs
+  +abonner(ObservateurUrgences o) void
+  +desabonner(ObservateurUrgences o) void
+  +publier(Evenement e) void
+}
+class Evenement {
+  <<record>>
+  TypeEvenement type
+  long passageId
+  LocalDateTime date
+}
+class TypeEvenement {
+  <<enumeration>>
+  ARRIVEE
+  TRIAGE
+  RETRIAGE
+  PRISE_EN_CHARGE
+  SORTIE
+  BOX_LIBERE
+}
+DiffuseurEvenements o-- "0..*" ObservateurUrgences
+DiffuseurEvenements ..> Evenement
+Evenement --> TypeEvenement
+
+class ServiceTriage {
+  -FileTriage file
+  -ReentrantReadWriteLock verrou
+  -BaseDeDonnees bdd
+  -DiffuseurEvenements diffuseur
+  +recharger() void
+  +enregistrerArrivee(Patient p, String motif, ModeArrivee m, PeutEnregistrerArrivee auteur) Passage
+  +trier(long passageId, NiveauTri n, Infirmier ioa, Constantes c, String commentaire, Filiere f) Passage
+  +retrier(long passageId, NiveauTri n, Infirmier ioa, Constantes c, String commentaire, Filiere f) Passage
+  +fileTriee() List~Passage~
+  +patientsATrier() List~Passage~
+  +patientsEnRetard() List~Passage~
+  +arriveesDuJour() List~Passage~
+}
+class ChoixParFiliere {
+  +choisir(FileTriage f, Set~Filiere~ filieres)$ Choix
+}
+class Choix {
+  <<record>>
+  Passage passage
+  boolean renfort
+}
+ChoixParFiliere ..> Choix
+ChoixParFiliere ..> FileTriage
+class AideAuTri {
+  +suggerer(Constantes c)$ Suggestion
+}
+class Suggestion {
+  <<record>>
+  NiveauTri niveau
+  List~String~ raisons
+}
+AideAuTri ..> Suggestion
+class ServiceAffectation {
+  -ServiceTriage triage
+  -BaseDeDonnees bdd
+  -DiffuseurEvenements diffuseur
+  +appelerPatientSuivant(Medecin m) Affectation
+  +cloturerPassage(long passageId, Ccmu c, Orientation o, String diagnostic, Medecin m) Passage
+  +etatBoxes() List~Box~
+  +patientsEnSoins(Medecin m) List~Passage~
+}
+class ServiceAuthentification {
+  -BaseDeDonnees bdd
+  +connecter(String login, char[] mdp) Utilisateur
+  +creerUtilisateur(Administrateur auteur, String login, char[] mdp, Role role, String nom, String prenom) Utilisateur
+  +listerComptes(Administrateur auteur) List~Compte~
+  +reinitialiserMotDePasse(Administrateur auteur, long id, char[] nouveau) void
+  +changerEtat(Administrateur auteur, long id, boolean actif) void
+  +changerSonMotDePasse(Utilisateur u, char[] ancien, char[] nouveau) void
+  +definirFilieres(Administrateur auteur, long medecinId, Set~Filiere~ f) void
+  +estActif(long id) boolean
+  +creerAdminSiAbsent(char[] mdp) boolean
+  -hacher(char[] mdp, byte[] sel) String
+}
+class ServiceDossier {
+  -BaseDeDonnees bdd
+  +rechercher(String texte) List~Patient~
+  +dossier(long patientId, Soignant lecteur) Dossier
+  +mettreAJourAntecedents(long patientId, ...) Patient
+  +evaluations(long passageId, Soignant lecteur) List~EvaluationTri~
+  +observations(long passageId, Soignant lecteur) List~Observation~
+  +observer(long passageId, String texte, Medecin m) Observation
+}
+class ServiceJournal {
+  +dernieres(int n) List~EntreeJournal~
+}
+class ErreurMetier {
+  -Code code
+}
+RuntimeException <|-- ErreurMetier
+class ServiceStatistiques {
+  -BaseDeDonnees bdd
+  +parNiveau(LocalDate jour) List~StatistiqueNiveau~
+  +affluenceParHeure(LocalDate jour) int[]
+  +repartitionCcmu(LocalDate jour) Map~Ccmu, Integer~
+  +parFiliere(LocalDate jour) List~StatistiqueFiliere~
+}
+ServiceTriage *-- FileTriage
+ServiceTriage --> DiffuseurEvenements
+ServiceAffectation --> ServiceTriage
+ServiceAffectation --> DiffuseurEvenements

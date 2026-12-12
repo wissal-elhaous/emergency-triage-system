@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Urgences · Salle d'attente</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/affichage.css">
+</head>
+<body class="affichage">
+  <header class="bandeau">
+    <span class="marque"><span class="croix" aria-hidden="true"></span>Urgences</span>
+    <span class="poste">Salle d'attente</span>
+    <span class="espace"></span>
+    <time class="horloge" id="horloge">--:--</time>
+  </header>
+  <main>
+    <section class="appels" aria-labelledby="titre-appels">
+      <h1 id="titre-appels">Patients appelés</h1>
+      <ol id="appels" class="liste-appels" aria-live="polite"></ol>
+    </section>
+    <section class="attente" aria-labelledby="titre-attente">
+      <h2 id="titre-attente">En attente</h2>
+      <ul id="attente" class="numeros"></ul>
+      <p class="info" id="moyenne"></p>
+    </section>
+  </main>
+  <footer class="pied-affichage">
+    Les patients sont pris en charge selon la gravité de leur état, et non dans l'ordre d'arrivée.
+    Votre numéro figure sur le ticket remis à l'accueil.
+  </footer>
+  <script type="module" src="/js/affichage.js"></script>
+</body>
+</html>

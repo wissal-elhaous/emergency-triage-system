@@ -1,0 +1,110 @@
+/* Feuille de style du client JavaFX */
+
+.root {
+    -fx-font-family: "DejaVu Sans", "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #eef1f5;
+    -niv1: #c62828;   /* rouge  */
+    -niv2: #ef6c00;   /* orange */
+    -niv3: #f9a825;   /* jaune  */
+    -niv4: #2e7d32;   /* vert   */
+    -niv5: #1565c0;   /* bleu   */
+}
+
+/* --- Bandeau et barre d'état ------------------------------------------- */
+
+.bandeau {
+    -fx-background-color: #1f2a37;
+    -fx-padding: 10 16;
+}
+.titre-app   { -fx-text-fill: white; -fx-font-size: 17px; -fx-font-weight: bold; }
+.titre-ecran { -fx-text-fill: #b8c4d2; -fx-font-size: 15px; }
+.utilisateur { -fx-text-fill: #dce3ea; }
+
+.barre-etat {
+    -fx-background-color: #dfe4ea;
+    -fx-padding: 6 16;
+    -fx-text-fill: #33404d;
+}
+.barre-erreur {
+    -fx-background-color: #fde2e1;
+    -fx-text-fill: #9b1c1c;
+}
+
+/* --- Cartes ------------------------------------------------------------- */
+
+.carte {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #d5dbe2;
+    -fx-border-radius: 8;
+    -fx-padding: 14;
+}
+.titre-carte { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1f2a37; }
+.aide        { -fx-text-fill: #66717d; -fx-font-size: 12px; }
+
+.bouton-principal {
+    -fx-background-color: #1f6feb;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 7 14;
+}
+.bouton-principal:hover { -fx-background-color: #1858c4; }
+.bouton-appel { -fx-font-size: 14px; -fx-padding: 10 18; }
+
+/* --- Connexion ---------------------------------------------------------- */
+
+.fond-connexion { -fx-background-color: linear-gradient(to bottom, #1f2a37, #34495e); }
+.boite-connexion { -fx-padding: 28; }
+.titre-connexion { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1f2a37; }
+.sous-titre      { -fx-text-fill: #66717d; }
+.message-erreur  { -fx-text-fill: #b42318; }
+
+/* --- Niveaux de tri ------------------------------------------------------- */
+
+.table-cell.niveau-1, .table-cell.niveau-2, .table-cell.niveau-3,
+.table-cell.niveau-4, .table-cell.niveau-5 {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+}
+.table-cell.niveau-1 { -fx-background-color: -niv1; }
+.table-cell.niveau-2 { -fx-background-color: -niv2; }
+.table-cell.niveau-3 { -fx-background-color: -niv3; -fx-text-fill: #3b2f00; }
+.table-cell.niveau-4 { -fx-background-color: -niv4; }
+.table-cell.niveau-5 { -fx-background-color: -niv5; }
+
+.table-row-cell.ligne-niveau-1 { -fx-background-color: #fdecea; }
+.table-row-cell.ligne-niveau-1:selected { -fx-background-color: #f4b7b1; }
+.table-cell.retard { -fx-text-fill: #b42318; -fx-font-weight: bold; }
+
+.bouton-niveau {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 6 12;
+}
+.bouton-niveau.niveau-1 { -fx-background-color: -niv1; }
+.bouton-niveau.niveau-2 { -fx-background-color: -niv2; }
+.bouton-niveau.niveau-3 { -fx-background-color: -niv3; -fx-text-fill: #3b2f00; }
+.bouton-niveau.niveau-4 { -fx-background-color: -niv4; }
+.bouton-niveau.niveau-5 { -fx-background-color: -niv5; }
+.bouton-niveau:hover { -fx-opacity: 0.85; }
+
+.chart-bar.barre-niveau-1 { -fx-bar-fill: -niv1; }
+.chart-bar.barre-niveau-2 { -fx-bar-fill: -niv2; }
+.chart-bar.barre-niveau-3 { -fx-bar-fill: -niv3; }
+.chart-bar.barre-niveau-4 { -fx-bar-fill: -niv4; }
+.chart-bar.barre-niveau-5 { -fx-bar-fill: -niv5; }
+
+/* --- Boxes -------------------------------------------------------------- */
+
+.box {
+    -fx-padding: 10 14;
+    -fx-background-radius: 8;
+    -fx-min-width: 120;
+}
+.box-nom    { -fx-font-weight: bold; }
+.box-libre  { -fx-background-color: #e3f4e5; -fx-border-color: #2e7d32; -fx-border-radius: 8; }
+.box-occupe { -fx-background-color: #eceff3; -fx-border-color: #8a96a3; -fx-border-radius: 8; }
